@@ -543,7 +543,8 @@ class DirectedGraph:
             label = self.vertices[vertex]
             print(f"  {position:>2}. {label}: {value:.6f}")
 
-    def betweenness_centrality(self, vertices: list[int] = None) -> dict[int, float]:
+    def betweenness_centrality(self, vertices: list[int] = None,
+                               normalized: bool = True) -> dict[int, float]:
         """
         Calcula a centralidade de intermediação (betweenness) dos vértices. O(k (n+e) log n)
 
@@ -552,12 +553,26 @@ class DirectedGraph:
         Quando há vários caminhos mínimos de mesmo comprimento, apenas um é
         contado, então o resultado é uma APROXIMAÇÃO por caminho único.
 
+        Normalização (grafo direcionado):
+            Um vértice v pode ser intermediário de, no máximo, (n - 1)(n - 2)
+            pares ordenados (s, t) com s != v != t. Dividir a contagem por esse
+            valor leva o resultado ao intervalo [0, 1], independente do tamanho
+            do grafo. Usa-se n = total de vértices do grafo, o mesmo n da
+            proximidade de Wasserman-Faust, para manter as duas medidas na
+            mesma base.
+
+        Referência:
+            Freeman, L. C. (1977). A Set of Measures of Centrality Based on Betweenness. Sociometry, 40(1), 35-41.
+            https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.betweenness_centrality.html
+
         Parâmetros:
             vertices:   lista opcional de índices a considerar como origem.
                         Se None, considera todos os vértices do grafo.
                         Passar apenas os vértices do maior componente acelera o cálculo.
+            normalized: se True (padrão), divide a contagem por (n - 1)(n - 2).
+                        Se False, retorna a contagem bruta de caminhos.
 
-        Retorna um dicionário {indice_do_vertice: contagem_de_intermediação}.
+        Retorna um dicionário {indice_do_vertice: valor_de_intermediação}.
         """
         if vertices is None:
             vertices = list(range(self.size))
@@ -580,6 +595,12 @@ class DirectedGraph:
                     centrality[current] += 1
                     current = previous[current]
 
+        # normaliza pelo número máximo de pares ordenados (s, t) que passam por v
+        max_pairs = (self.size - 1) * (self.size - 2)
+        if normalized and max_pairs > 0:
+            for vertex in centrality:
+                centrality[vertex] /= max_pairs
+
         return centrality
 
     def print_betweenness_centrality(self, vertices: list[int] = None, top: int = 10):
@@ -595,4 +616,4 @@ class DirectedGraph:
         print(f"Top {top} vértices por centralidade de intermediação:")
         for position, (vertex, value) in enumerate(ranking[:top], start=1):
             label = self.vertices[vertex]
-            print(f"  {position:>2}. {label}: {int(value)}")
+            print(f"  {position:>2}. {label}: {value:.6f}")
