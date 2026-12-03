@@ -81,7 +81,7 @@ def write_centrality_log(
         output_file.write("-" * 60 + "\n")
         output_file.write(f"RESUMO - Top {top} por intermediação (betweenness)\n")
         output_file.write("-" * 60 + "\n")
-        for line in _format_ranking(graph, betweenness, top, "{:.0f}"):
+        for line in _format_ranking(graph, betweenness, top, "{:.6f}"):
             output_file.write(line + "\n")
         output_file.write("\n")
 
@@ -98,5 +98,5 @@ def write_centrality_log(
             close_value = closeness.get(vertex, 0.0)
             between_value = betweenness.get(vertex, 0.0)
             output_file.write(
-                f"{label:<12}  {close_value:>14.6f}  {between_value:>14.0f}\n"
+                f"{label:<12}  {close_value:>14.6f}  {between_value:>14.6f}\n"
             )

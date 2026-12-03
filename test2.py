@@ -115,7 +115,7 @@ def main():
     inicio = time.time()
     betweenness = grafo.betweenness_centrality(vertices=maior_componente)
     tempo = time.time() - inicio
-    _imprimir_top(grafo, betweenness, "intermediação", "{:.0f}", top=10)
+    _imprimir_top(grafo, betweenness, "intermediação", "{:.6f}", top=10)
     print(f"Concluido em {tempo:.1f}s")
 
     # grava o log das centralidades em arquivo de texto

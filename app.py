@@ -176,7 +176,7 @@ elif selected_menu == "4. Centralidades":
             with col2:
                 st.subheader("Intermediação (Betweenness)")
                 for rank, (vertex, value) in enumerate(top_betweenness, start=1):
-                    st.write(f"**{rank}.** {flight_graph.vertices[vertex]} - `{value:.0f}`")
+                    st.write(f"**{rank}.** {flight_graph.vertices[vertex]} - `{value:.6f}`")
 
             # grava o log completo
             os.makedirs("results", exist_ok=True)
