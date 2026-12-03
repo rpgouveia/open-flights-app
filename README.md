@@ -28,7 +28,10 @@ parte das rotas comerciais e milhares de aeroportos isolados (sem rotas no datas
 - Verificação de caminho euleriano.
 - Detecção de ciclos.
 - Caminho mínimo entre aeroportos (Dijkstra).
-- Medidas de centralidade: proximidade (closeness) e intermediação (betweenness).
+- Medidas de centralidade normalizadas (valores entre 0 e 1):
+  - **Proximidade (closeness):** fórmula de Wasserman-Faust, adequada a grafos desconexos.
+  - **Intermediação (betweenness):** contagem de caminhos mínimos dividida por `(n−1)(n−2)`,
+    o máximo de pares ordenados em um grafo direcionado.
 - Gerador de grafo direcionado aleatório (conexo ou desconexo).
 - Geração de log das centralidades em arquivo de texto.
 
